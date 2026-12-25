@@ -58,6 +58,9 @@ jobs:
           [resource]
           export/android/android_sdk_path = "/usr/local/lib/android/sdk"
           export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$HOME/.local/share/godot/keystores/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
           EOF
 
       - name: Validate project and import assets
@@ -69,9 +72,9 @@ jobs:
 
       - name: Export debug APK
         run: |
-          mkdir -p build
+          mkdir -p build "$HOME/.local/share/godot/keystores"
           keytool -genkeypair -v \
-            -keystore "$RUNNER_TEMP/debug.keystore" \
+            -keystore "$HOME/.local/share/godot/keystores/debug.keystore" \
             -storepass android \
             -alias androiddebugkey \
             -keypass android \
@@ -79,10 +82,7 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/debug.keystore" \
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey" \
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android" \
-            godot --headless --verbose --path . --export-debug "Android" build/PROJECT-AETHER.apk
+          godot --headless --verbose --path . --export-debug "Android" build/PROJECT-AETHER.apk
           test -s build/PROJECT-AETHER.apk
           file build/PROJECT-AETHER.apk
 
