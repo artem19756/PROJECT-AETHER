@@ -145,10 +145,10 @@ func _create_city() -> void:
 		for z in range(-CITY_RADIUS, CITY_RADIUS + 1):
 			if x == 0 and z == 0:
 				continue
-			var seed_value := abs(x * 73 + z * 137 + 991)
+			var seed_value: int = abs(x * 73 + z * 137 + 991)
 			var width := 13.0 + float(seed_value % 5)
-			var depth := 13.0 + float((seed_value / 3) % 5)
-			var floors := 3 + seed_value % 9
+			var depth: float = 13.0 + float(int(seed_value / 3) % 5)
+			var floors: int = 3 + seed_value % 9
 			var height := float(floors) * 3.2
 			var center := Vector3(float(x) * CITY_SPACING + 17.0, height * 0.5, float(z) * CITY_SPACING + 17.0)
 			var building := Node3D.new()
