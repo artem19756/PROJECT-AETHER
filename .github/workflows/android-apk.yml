@@ -31,7 +31,6 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          set -o pipefail
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
           /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
           echo "ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/27.2.12479018" >> "$GITHUB_ENV"
